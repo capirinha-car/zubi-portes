@@ -12,7 +12,8 @@ const MAX_HISTORIAL = 8;
 // ----- Mensajes de la interfaz -----
 
 // Mensaje que mantiene Alumno 1
-const MENSAJE_VACIO = "Introduce el peso (kg) y la distancia (km)";
+
+const MENSAJE_VACIO = "Introduce el peso (kg) y la distancia (km) / Sartu pisua eta distantzia";
 
 // Mensaje que mantiene Alumno 2
 const MENSAJE_ERROR = "El peso y la distancia deben ser mayores que 0";
