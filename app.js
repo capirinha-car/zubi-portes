@@ -7,7 +7,7 @@ const TARIFAS = {
   urgente: 1.5,   // multiplicador del envío urgente
 };
 
-const MAX_HISTORIAL = 5;
+const MAX_HISTORIAL = 8;
 
 // ----- Mensajes de la interfaz -----
 
