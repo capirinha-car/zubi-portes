@@ -15,7 +15,7 @@ const MAX_HISTORIAL = 8;
 const MENSAJE_VACIO = "Introduce el peso (kg) y la distancia (km)";
 
 // Mensaje que mantiene Alumno 2
-const MENSAJE_ERROR = "El peso y la distancia deben ser mayores que 0";
+const MENSAJE_ERROR = "El peso y la distancia deben ser mayores que 0 / Balioek 0 baino handiagoak izan behar dute";
 
 // Mensaje que mantiene Alumno 3
 const MENSAJE_OK = "Precio calculado correctamente";
