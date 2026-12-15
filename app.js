@@ -1,0 +1,73 @@
+// Zubi Logística · Calculadora de portes
+
+const TARIFAS = {
+  base: 4,        // euros por envío
+  porKg: 0.5,     // euros por kilo
+  porKm: 0.02,    // euros por kilómetro
+  urgente: 1.5,   // multiplicador del envío urgente
+};
+
+const MAX_HISTORIAL = 5;
+
+// ----- Mensajes de la interfaz -----
+
+// Mensaje que mantiene Alumno 1
+const MENSAJE_VACIO = "Introduce el peso y la distancia";
+
+// Mensaje que mantiene Alumno 2
+const MENSAJE_ERROR = "Los valores deben ser mayores que 0";
+
+// Mensaje que mantiene Alumno 3
+const MENSAJE_OK = "Precio calculado";
+
+// ----- Lógica -----
+
+const historial = [];
+
+function calcularPrecio(peso, distancia, urgente) {
+  let total = TARIFAS.base + peso * TARIFAS.porKg + distancia * TARIFAS.porKm;
+  if (urgente) total *= TARIFAS.urgente;
+  // AJUSTES DEL PRECIO
+  return Math.round(total * 100) / 100;
+}
+
+function pintarHistorial() {
+  const lista = document.getElementById("historial");
+  lista.innerHTML = historial
+    .map(c => `<li>${c.peso} kg · ${c.distancia} km${c.urgente ? " · urgente" : ""}: <strong>${c.precio.toFixed(2)} €</strong></li>`)
+    .join("");
+}
+
+document.getElementById("formulario").addEventListener("submit", evento => {
+  evento.preventDefault();
+  const campoPeso = document.getElementById("peso");
+  const campoDistancia = document.getElementById("distancia");
+  const urgente = document.getElementById("urgente").checked;
+  const mensaje = document.getElementById("mensaje");
+  const resultado = document.getElementById("resultado");
+
+  mensaje.className = "mensaje";
+  resultado.textContent = "";
+
+  if (campoPeso.value === "" || campoDistancia.value === "") {
+    mensaje.textContent = MENSAJE_VACIO;
+    return;
+  }
+
+  const peso = Number(campoPeso.value);
+  const distancia = Number(campoDistancia.value);
+
+  if (peso <= 0 || distancia <= 0) {
+    mensaje.textContent = MENSAJE_ERROR;
+    return;
+  }
+
+  const precio = calcularPrecio(peso, distancia, urgente);
+  resultado.textContent = `${precio.toFixed(2)} €`;
+  mensaje.textContent = MENSAJE_OK;
+  mensaje.classList.add("ok");
+
+  historial.unshift({ peso, distancia, urgente, precio });
+  if (historial.length > MAX_HISTORIAL) historial.pop();
+  pintarHistorial();
+});
