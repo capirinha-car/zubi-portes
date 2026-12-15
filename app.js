@@ -28,7 +28,7 @@ const historial = [];
 function calcularPrecio(peso, distancia, urgente) {
   let total = TARIFAS.base + peso * TARIFAS.porKg + distancia * TARIFAS.porKm;
   if (urgente) total *= TARIFAS.urgente;
-  // AJUSTES DEL PRECIO
+  total = Math.max(total, 5); // precio mínimo de 5 €
   return Math.round(total * 100) / 100;
 }
 
