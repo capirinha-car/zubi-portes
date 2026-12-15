@@ -18,7 +18,7 @@ const MENSAJE_VACIO = "Introduce el peso y la distancia";
 const MENSAJE_ERROR = "Los valores deben ser mayores que 0";
 
 // Mensaje que mantiene Alumno 3
-const MENSAJE_OK = "Precio calculado";
+const MENSAJE_OK = "Precio calculado correctamente";
 
 // ----- Lógica -----
 
