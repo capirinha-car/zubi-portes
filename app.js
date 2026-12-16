@@ -3,7 +3,7 @@
 const TARIFAS = {
   base: 4,        // euros por envío
   porKg: 0.5,     // euros por kilo
-  porKm: 0.02,    // euros por kilómetro
+  porKm: 0,    // euros por kilómetro
   urgente: 1.5,   // multiplicador del envío urgente
 };
 
