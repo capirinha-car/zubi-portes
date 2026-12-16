@@ -88,7 +88,6 @@ button {
 }
 
 .resultado {
-  display: none;
   font-size: 1.6rem;
   font-weight: bold;
   color: var(--color-principal);
