@@ -28,7 +28,7 @@ const historial = [];
 function calcularPrecio(peso, distancia, urgente) {
   let total = TARIFAS.base + peso * TARIFAS.porKg + distancia * TARIFAS.porKm;
   if (urgente) total *= TARIFAS.urgente;
-  // AJUSTES DEL PRECIO
+  if (peso > 20) total *= 0.9; // 10 % de descuento por volumen
   return Math.round(total * 100) / 100;
 }
 
